@@ -38,5 +38,8 @@ If there's an associated issue/ticket, it should be mentioned.
 
 Coding conventions and standards are essential - although code is written to instruct machines, code should also be written so that humans can understand it! In an ideal world, code should also be self-documenting so that we don't have to write documentation yet again somewhere decoupled from its context.
 
+Doing things the 'Pythonic' way - in the spirit of the Python language - is encouraged, as it purports a high-level of readability in code. For example, sometimes the simplest way is the best way to express some statements, rather than the 'clever' way.
+
+* [Pythonic code style guide](http://docs.python-guide.org/en/latest/writing/style/)
 * PEP8 styling
 * Naming classes, methods, parameters and variables are key to readability. Good names save time when trying to a piece of code and when debugging and refactoring. This includes when reading your own code and trying to remember what you intended it to do (if it was a long time ago for example)
