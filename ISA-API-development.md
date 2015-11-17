@@ -7,6 +7,8 @@ When working on a new feature, fixing a bug, or making any other significant cha
 * It gives you as a contributor a stable base to begin working on your changes since it should only be yourself (or a sub-team) working on the new branch
 * Changes can be reviewed by project team members (and if ever necessary rolled back easily) on merging into the master branch. Practice with the branch-merge workflow is particularly essential when incorporating contributions from non-ISA-team people.
 
+What about something like [this](http://nvie.com/posts/a-successful-git-branching-model/)? We should probably work off a "develop" branch while everything is in flux, and use "master" for releases. See the lovely diagram in the aforementioned link.
+
 ## Branch Naming Conventions
 
 We follow the branching conventions described [here](http://stackoverflow.com/questions/273695/git-branch-naming-best-practices)
