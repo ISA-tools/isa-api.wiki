@@ -2,7 +2,7 @@ The ISA API package aims to provide you, the developer, with a set of tools to h
 
 The ISA API is published as the `isatools` Python package.
 
-1. [[Installation|Installing-the-isatools-package]]
+1. [[Installation|Installing-isatools]]
 2. Creating ISA objects
 3. Converting between ISA formats
 4. Importing and exporting SRA format
