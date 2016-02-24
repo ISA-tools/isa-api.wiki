@@ -1,5 +1,3 @@
-# Installation
-
 We recommend using a virtual environment for your Python projects. `virtualenv` is a tool for creating isolated Python runtime environments. It does not install separate copies of Python, but rather it does provide a clever way to keep different configurations of environment cleanly separated.
 
 If you are on Mac OS X or Linux, one of the following two commands will work for you:
