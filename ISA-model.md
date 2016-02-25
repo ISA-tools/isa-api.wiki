@@ -1,0 +1,1 @@
+For the ISA-API, we have represented the ISA model with a set of [JSON schemas](http://json-schema.org/), which represent the information the ISA model maintains for each object. 
