@@ -119,3 +119,56 @@ Next, let's create the study content that would typically correspond to an ISA t
     s.factors.append(factor_dose)
     s.factors.append(factor_compound)
     s.factors.append(factor_collection_time)
+
+    # Study protocols need to be declared before using Processes and Parameter Values in study and assay graphs
+    protocol_sample_collection = Protocol(
+        name='sample collection - standard procedure 1',
+        description="Waters samples were prefiltered through a 1.6 um GF/A glass fibre filter to reduce Eukaryotic contamination. Filtrate was then collected on a 0.2 um Sterivex (millipore) filter which was frozen in liquid nitrogen until nucelic acid extraction. CO2 bubbled through 11000 L mesocosm to simulate ocean acidification predicted conditions. Then phosphate and nitrate were added to induce a phytoplankton bloom.",
+        protocol_type=OntologyAnnotation(name='environmental material collection')  # Protocol types are ontology annotations
+    )
+    protocol_sample_collection.parameters.append(ProtocolParameter(parameter_name='filter pore size'))
+    annotation_nucleic_acid_extraction = OntologyAnnotation(name='nucleic acid extraction')
+    protocol_nucleic_acid_extraction = Protocol(
+        name='nucleic acid extraction - standard procedure 2',
+        description="Total nucleic acid extraction was done as quickly as possible using the method of Neufeld et al, 2007.",
+        protocol_type=annotation_nucleic_acid_extraction
+    )
+    protocol_mrna_extraction = Protocol(
+        name='mRNA extraction - standard procedure 3',
+        description="RNA MinElute + substrative Hybridization + MEGAclear For transcriptomics, total RNA was separated from the columns using the RNA MinElute clean-up kit (Qiagen) and checked for integrity of rRNA using an Agilent bioanalyser (RNA nano6000 chip). High integrity rRNA is essential for subtractive hybridization. Samples were treated with Turbo DNA-free enzyme (Ambion) to remove contaminating DNA. The rRNA was removed from mRNA by subtractive hybridization (Microbe Express Kit, Ambion), and absence of rRNA and DNA contamination was confirmed using the Agilent bioanalyser. The mRNA was further purified with the MEGAclearTM kit (Ambion). Reverse transcription of mRNA was performed using the SuperScript III enzyme (Invitrogen) with random hexamer primers (Promega). The cDNA was treated with RiboShredderTM RNase Blend (Epicentre) to remove trace RNA contaminants. To improve the yield of cDNA, samples were subjected to random amplification using the GenomiPhi V2 method (GE Healthcare). GenomiPhi technology produces branched DNA molecules that are recalcitrant to the pyrosequencing methodology. Therefore amplified samples were treated with S1 nuclease using the method of Zhang et al.2006.",
+        protocol_type=OntologyAnnotation(name='RNA extraction')
+    )
+    protocol_genomic_dna_extraction = Protocol(
+        name='genomic DNA extraction - standard procedure 4',
+        protocol_type=OntologyAnnotation(name='DNA extraction')
+    )
+    protocol_reverse_transcription = Protocol(
+        name='reverse transcription - standard procedure 5',
+        description="superscript+random hexamer primer",
+        protocol_type=OntologyAnnotation(name='reverse transcription')
+    )
+    protocol_library_construction = Protocol(
+        name='library construction',
+        protocol_type=OntologyAnnotation(name='library construction')
+    )
+    protocol_library_construction.parameters.append(OntologyAnnotation(name='library strategy'))
+    protocol_library_construction.parameters.append(OntologyAnnotation(name='library layout'))
+    protocol_library_construction.parameters.append(OntologyAnnotation(name='library selection'))
+    protocol_pyrosequencing = Protocol(
+        name='pyrosequencing - standard procedure 6',
+        description="1. Sample Input and Fragmentation: The Genome Sequencer FLX System supports the sequencing of samples from a wide variety of starting materials including genomic DNA, PCR products, BACs, and cDNA. Samples such as genomic DNA and BACs are fractionated into small, 300- to 800-base pair fragments. For smaller samples, such as small non-coding RNA or PCR amplicons, fragmentation is not required. Instead, short PCR products amplified using Genome Sequencer fusion primers can be used for immobilization onto DNA capture beads as shown below.",
+        protocol_type=annotation_nucleic_acid_extraction
+    )
+    protocol_pyrosequencing.parameters.append(OntologyAnnotation(name='sequencing instrument'))
+    protocol_seq_analysis = Protocol(
+        name='sequence analysis - standard procedure 7',
+        protocol_type=OntologyAnnotation(name='data transformation')
+    )
+    s.protocols.append(protocol_sample_collection)
+    s.protocols.append(protocol_nucleic_acid_extraction)
+    s.protocols.append(protocol_mrna_extraction)
+    s.protocols.append(protocol_genomic_dna_extraction)
+    s.protocols.append(protocol_reverse_transcription)
+    s.protocols.append(protocol_library_construction)
+    s.protocols.append(protocol_pyrosequencing)
+    s.protocols.append(protocol_seq_analysis)
