@@ -1,5 +1,7 @@
 *Recreate the BII-S-3 study example using ISA model class objects*
 
+This example documents how to create a full ISA set of objects that can then be serialized to ISA tab or ISA JSON. While this code if quite verbose, you can of course generalise it in your own code.
+
 First, create the investigation object and populate with content that would correspond with the `INVESTIGATION` section of an ISA tab file.
 
     from isatools.model.v1 import *
@@ -100,3 +102,20 @@ Next, let's create the study content that would typically correspond to an ISA t
     )
     s.publications.append(pub_1)
     s.publications.append(pub_2)
+
+    # Study factors need to be declared before using Factor Values in the study or assay graphs
+    factor_dose = StudyFactor(name='dose',  # factor_types are ontology annotations
+                              factor_type=OntologyAnnotation(name='dose',
+                                                             term_source=term_source_efo,
+                                                             term_accession='http://www.ebi.ac.uk/efo/EFO_0000428'))
+    factor_compound = StudyFactor(name='compound',
+                                  factor_type=OntologyAnnotation(name='chemical substance',
+                                                                 term_source=term_source_chebi,
+                                                                 term_accession='http://purl.obolibrary.org/obo/CHEBI_59999'))
+    factor_collection_time = StudyFactor(name='collection time',
+                                         factor_type=OntologyAnnotation(name='time',
+                                                                        term_source=term_source_pato,
+                                                                        term_accession='http://purl.obolibrary.org/obo/PATO_0000165'))
+    s.factors.append(factor_dose)
+    s.factors.append(factor_compound)
+    s.factors.append(factor_collection_time)
