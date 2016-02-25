@@ -50,7 +50,7 @@ First, create the investigation object and populate with content that would corr
 
 Next, let's create the study content that would typically correspond to an ISA tab file's `STUDY` section.
 
-# Create study object and associated metadata
+    # Create study object and associated metadata
     s = Study(
         identifier='BII-S-3',
         title="Metagenomes and Metatranscriptomes of phytoplankton blooms from an ocean acidification mesocosm experiment",
