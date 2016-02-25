@@ -37,7 +37,8 @@ Create some ontology source references.
         file='http://data.bioontology.org/ontologies/PATO',
         version='160',
         description="Phenotypic Quality Ontology")
-Attach ontology sources to the investigation ontology_source_references list.
+
+Attach ontology sources to the investigation `ontology_source_references` list.
 
     i.ontology_source_references.append(term_source_chebi)
     i.ontology_source_references.append(term_source_efo)
@@ -51,7 +52,7 @@ Create two comments. The first contains an empty string, the second as some valu
     comment_last_opened_with_config = Comment(name='Last Opened With Configuration')
     comment_last_opened_with_config.value = "GSC MIxS human gut"
 
-Attach comments to the investigation comments list.
+Attach comments to the investigation `comments` list.
 
     i.comments.append(comment_created_with_config)
     i.comments.append(comment_last_opened_with_config)
@@ -67,7 +68,7 @@ Next, let's create the study content that would typically correspond to an ISA t
         filename='s_BII-S-3.txt'
     )
 
-Add some comments that are specific for SRA format submissions to ENA
+Add some comments that are specific for SRA format submissions to ENA.
 
     comment_sra_broker_name = Comment(name='SRA Broker Name', value='OXFORD')
     comment_sra_center_name = Comment(name='SRA Center Name', value='OXFORD')
@@ -82,7 +83,7 @@ Add some comments that are specific for SRA format submissions to ENA
     s.comments.append(Comment(name='Study Funding Agency'))
     s.comments.append(Comment(name='Study Grant Number'))
 
-A design descriptor is an ontology annotation. Make sure you point term_source to an ontology_term_source.
+A design descriptor is an `OntologyAnnotation`. Make sure you point `term_source` to an `ontology_term_source` already declared beforehand.
 
     dd = OntologyAnnotation(
         name='time series design',
@@ -91,7 +92,7 @@ A design descriptor is an ontology annotation. Make sure you point term_source t
     )
     s.design_descriptors.append(dd)  # Add your design descriptors to the design_descriptors list
 
-Publications can be associated with a Study, but also to an Investigation (but not in this example).
+Publications can be associated with a `Study`, but also to an `Investigation` (but not in this example).
 
     pub_1 = Publication(
         pubmed_id='18725995',
@@ -112,7 +113,7 @@ Publications can be associated with a Study, but also to an Investigation (but n
     s.publications.append(pub_1)
     s.publications.append(pub_2)
 
-Add some contacts to the Study.
+Add some contacts to the `Study` object.
 
     contact_1.roles.append(role_pi)
     contact_2 = Person(
@@ -165,7 +166,7 @@ Add some contacts to the Study.
     s.contacts.append(contact_6)
     s.contacts.append(contact_7)
 
-Study factors need to be declared before using Factor Values in the study or assay graphs.
+Study factors need to be declared and attached to a `Study` before using Factor Values in the study or assay graphs.
 
     factor_dose = StudyFactor(name='dose',  # factor_types are ontology annotations
                               factor_type=OntologyAnnotation(name='dose',
