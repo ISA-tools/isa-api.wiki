@@ -52,7 +52,6 @@ First, create the investigation object and populate with content that would corr
 
 Next, let's create the study content that would typically correspond to an ISA tab file's `STUDY` section.
 
-    # Create study object and associated metadata
     s = Study(
         identifier='BII-S-3',
         title="Metagenomes and Metatranscriptomes of phytoplankton blooms from an ocean acidification mesocosm experiment",
@@ -61,7 +60,9 @@ Next, let's create the study content that would typically correspond to an ISA t
         public_release_date='15/08/2008',
         filename='s_BII-S-3.txt'
     )
-    # Add some comments that are specific for SRA format submissions to ENA
+
+Add some comments that are specific for SRA format submissions to ENA
+
     comment_sra_broker_name = Comment(name='SRA Broker Name', value='OXFORD')
     comment_sra_center_name = Comment(name='SRA Center Name', value='OXFORD')
     comment_sra_center_project_name = Comment(name='SRA Center Project Name', value='OXFORD')
@@ -75,7 +76,8 @@ Next, let's create the study content that would typically correspond to an ISA t
     s.comments.append(Comment(name='Study Funding Agency'))
     s.comments.append(Comment(name='Study Grant Number'))
 
-    # A design descriptor is an ontology annotation. Make sure you point term_source to an ontology_term_source
+A design descriptor is an ontology annotation. Make sure you point term_source to an ontology_term_source.
+
     dd = OntologyAnnotation(
         name='time series design',
         term_source=term_source_obi,
@@ -83,7 +85,8 @@ Next, let's create the study content that would typically correspond to an ISA t
     )
     s.design_descriptors.append(dd)  # Add your design descriptors to the design_descriptors list
 
-    # Publications can be associated with a Study, but also to an Investigation (but not in this example)
+Publications can be associated with a Study, but also to an Investigation (but not in this example).
+
     pub_1 = Publication(
         pubmed_id='18725995',
         doi='10.1371/journal.pone.0003042',
@@ -103,7 +106,61 @@ Next, let's create the study content that would typically correspond to an ISA t
     s.publications.append(pub_1)
     s.publications.append(pub_2)
 
-    # Study factors need to be declared before using Factor Values in the study or assay graphs
+Add some contacts to the Study.
+
+    contact_1.roles.append(role_pi)
+    contact_2 = Person(
+        last_name='Field',
+        first_name='Dawn',
+        address="CEH Oxford, Oxford, United Kingdom",
+        affiliation='NERC Centre for Ecology and Hydrology',
+        roles=[role_pi]
+    )
+    contact_3 = Person(
+        last_name='Huang',
+        first_name='Ying',
+        affiliation='California Institute for Telecommunications and Information Technology',
+        address="San Diego State University, San Diego, California, United States of America",
+        roles=[role_pi]
+    )
+    contact_4 = Person(
+        last_name='Edwards',
+        first_name='Rob',
+        affiliation='Department of Computer Science, Mathematics and Computer Science Division,',
+        address="Argonne National Laboratory, Argonne, Illinois, United States of America",
+        roles=[role_pi]
+    )
+    contact_5 = Person(
+        last_name='Li',
+        first_name='Weizhong',
+        affiliation='California Institute for Telecommunications and Information Technology',
+        address="San Diego State University, San Diego, California, United States of America",
+        roles=[role_pi]
+    )
+    contact_6 = Person(
+        last_name='Gilna',
+        first_name='Paul',
+        affiliation='California Institute for Telecommunications and Information Technology',
+        address="San Diego State University, San Diego, California, United States of America",
+        roles=[role_pi]
+    )
+    contact_7 = Person(
+        last_name='Joint',
+        first_name='Ian',
+        affiliation='Plymouth Marine Laboratory',
+        address="Prospect Place, Plymouth, United Kingdom",
+        roles=[role_pi]
+    )
+    s.contacts.append(contact_1)
+    s.contacts.append(contact_2)
+    s.contacts.append(contact_3)
+    s.contacts.append(contact_4)
+    s.contacts.append(contact_5)
+    s.contacts.append(contact_6)
+    s.contacts.append(contact_7)
+
+Study factors need to be declared before using Factor Values in the study or assay graphs.
+
     factor_dose = StudyFactor(name='dose',  # factor_types are ontology annotations
                               factor_type=OntologyAnnotation(name='dose',
                                                              term_source=term_source_efo,
@@ -120,7 +177,8 @@ Next, let's create the study content that would typically correspond to an ISA t
     s.factors.append(factor_compound)
     s.factors.append(factor_collection_time)
 
-    # Study protocols need to be declared before using Processes and Parameter Values in study and assay graphs
+Study protocols need to be declared before using Processes and Parameter Values in study and assay graphs.
+
     protocol_sample_collection = Protocol(
         name='sample collection - standard procedure 1',
         description="Waters samples were prefiltered through a 1.6 um GF/A glass fibre filter to reduce Eukaryotic contamination. Filtrate was then collected on a 0.2 um Sterivex (millipore) filter which was frozen in liquid nitrogen until nucelic acid extraction. CO2 bubbled through 11000 L mesocosm to simulate ocean acidification predicted conditions. Then phosphate and nitrate were added to induce a phytoplankton bloom.",
