@@ -72,3 +72,31 @@ Next, let's create the study content that would typically correspond to an ISA t
     s.comments.append(comment_sra_submission_action)
     s.comments.append(Comment(name='Study Funding Agency'))
     s.comments.append(Comment(name='Study Grant Number'))
+
+    # A design descriptor is an ontology annotation. Make sure you point term_source to an ontology_term_source
+    dd = OntologyAnnotation(
+        name='time series design',
+        term_source=term_source_obi,
+        term_accession='http://purl.obolibrary.org/obo/OBI_0500020'
+    )
+    s.design_descriptors.append(dd)  # Add your design descriptors to the design_descriptors list
+
+    # Publications can be associated with a Study, but also to an Investigation (but not in this example)
+    pub_1 = Publication(
+        pubmed_id='18725995',
+        doi='10.1371/journal.pone.0003042',
+        author_list="Gilbert JA, Field D, Huang Y, Edwards R, Li W, Gilna P, Joint I.",
+        title="Detection of large numbers of novel sequences in the metatranscriptomes of complex marine microbial communities.")
+    pub_1.status = OntologyAnnotation(
+        name='indexed in PubMed'
+    )
+    pub_2 = Publication(
+        pubmed_id='18783384',
+        doi='10.1111/j.1462-2920.2008.01745.x',
+        author_list="Gilbert JA, Thomas S, Cooley NA, Kulakova A, Field D, Booth T, McGrath JW, Quinn JP, Joint I.",
+        title="Potential for phosphonoacetate utilization by marine bacteria in temperate coastal waters.")
+    pub_2.status = OntologyAnnotation(
+        name='indexed in PubMed'
+    )
+    s.publications.append(pub_1)
+    s.publications.append(pub_2)
