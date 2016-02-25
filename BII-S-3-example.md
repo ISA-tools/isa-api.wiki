@@ -48,4 +48,27 @@ First, create the investigation object and populate with content that would corr
     i.comments.append(comment_created_with_config)
     i.comments.append(comment_last_opened_with_config)
 
-Next, let's create the study content.
+Next, let's create the study content that would typically correspond to an ISA tab file's `STUDY` section.
+
+# Create study object and associated metadata
+    s = Study(
+        identifier='BII-S-3',
+        title="Metagenomes and Metatranscriptomes of phytoplankton blooms from an ocean acidification mesocosm experiment",
+        description="Sequencing the metatranscriptome can provide information about the response of organisms to varying environmental conditions. We present a methodology for obtaining random whole-community mRNA from a complex microbial assemblage using Pyrosequencing. The metatranscriptome had, with minimum contamination by ribosomal RNA, significant coverage of abundant transcripts, and included significantly more potentially novel proteins than in the metagenome. This experiment is part of a much larger experiment. We have produced 4 454 metatranscriptomic datasets and 6 454 metagenomic datasets. These were derived from 4 samples.",
+        submission_date='15/08/2008',
+        public_release_date='15/08/2008',
+        filename='s_BII-S-3.txt'
+    )
+    # Add some comments that are specific for SRA format submissions to ENA
+    comment_sra_broker_name = Comment(name='SRA Broker Name', value='OXFORD')
+    comment_sra_center_name = Comment(name='SRA Center Name', value='OXFORD')
+    comment_sra_center_project_name = Comment(name='SRA Center Project Name', value='OXFORD')
+    comment_sra_lab_name = Comment(name='SRA Lab Name', value='Oxford e-Research Centre')
+    comment_sra_submission_action = Comment(name='SRA Submission Action', value='ADD')
+    s.comments.append(comment_sra_broker_name)
+    s.comments.append(comment_sra_center_name)
+    s.comments.append(comment_sra_center_project_name)
+    s.comments.append(comment_sra_lab_name)
+    s.comments.append(comment_sra_submission_action)
+    s.comments.append(Comment(name='Study Funding Agency'))
+    s.comments.append(Comment(name='Study Grant Number'))
