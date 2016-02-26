@@ -263,7 +263,7 @@ These units annotations are used on more than one of characteristics, so declare
 
 There's a lot of characteristics in BII-S-3 attached to the sources, but all follow similar patterns throughout.
 
-charac_chlorophyll_a_concentration = Characteristic(category=OntologyAnnotation(name='chlorophyll a concentration'),
+    charac_chlorophyll_a_concentration = Characteristic(category=OntologyAnnotation(name='chlorophyll a concentration'),
                                                         value=9.23,
                                                         unit=unit_ug_per_l)
     charac_fucoxanthin_concentration = Characteristic(category=OntologyAnnotation(name='fucoxanthin concentration'),
