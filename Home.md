@@ -11,4 +11,4 @@ The ISA API is published as the `isatools` Python package. The package aims to p
 
 ## License
 
-[CPAL License](https://raw.githubusercontent.com/ISA-tools/isa-api/master/LICENSE.txt)
+This code is licensed under the [CPAL License](https://raw.githubusercontent.com/ISA-tools/isa-api/master/LICENSE.txt).
