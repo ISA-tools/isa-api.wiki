@@ -6,7 +6,7 @@ The ISA API is published as the `isatools` Python package. The package aims to p
 1. [[Converting between ISA formats|ISA conversions]]
 1. [[Importing and exporting SRA formatted datasets|SRA conversions]]
 1. [[Downloading files stored in Github|Accessing ISA data on Github]]
-1. [[Validating ISAtab and ISA JSON|Validation]]
+1. [[Validating ISA tab and ISA JSON|Validation]]
 1. [[Known Issues|Known-issues]]
 
 ## License
