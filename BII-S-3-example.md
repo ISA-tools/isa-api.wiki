@@ -443,7 +443,7 @@ Next we create an assay.
 
 Like before, we build an experimental graph structure, this time starting with a sample, and describing the processes, intermediate materials or data, and final output material or data. In this case we have sample -> nucleic acid extraction process -> genomic DNA extraction -> extract -> library construction process -> -> pyrosequencing process -> data.
 
-nucleic_acid_extraction = Process(executes_protocol=protocol_nucleic_acid_extraction)
+    nucleic_acid_extraction = Process(executes_protocol=protocol_nucleic_acid_extraction)
     nucleic_acid_extraction.inputs.append(sample1)  # alternatively prev line could be include inputs=[sample1] as a parameter instead of appending afterwards
     genomic_dna_extraction = Process(executes_protocol=protocol_genomic_dna_extraction)
     nucleic_acid_extraction.next_process = genomic_dna_extraction
