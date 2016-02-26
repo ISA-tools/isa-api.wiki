@@ -482,3 +482,12 @@ Like before, we build an experimental graph structure, this time starting with a
     s.assays.append(assay_1)
     s.build_graph()
     i.studies.append(s)
+
+And that's it!
+
+To see what this produces as ISA tab files, you can do something like the following, providing your root investigation object and a target directory (make sure the target directory exists):
+
+    from isatools import isatab
+    isatab.dump(i, 'tmp/')
+
+This doesn't work perfectly (e.g. it gets some validation error if you try to convert to SRA), but you should get the idea now.
