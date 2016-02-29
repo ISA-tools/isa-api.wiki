@@ -22,7 +22,7 @@ If authentication is not required to access the required resource, you can direc
     json_obj = adapter.retrieve('isatools/sampledata/BII-I-1.json', destination='test_out_dir', owner='ISA-tools', repository='isa-api', validate_json=True)
 
     # set write_to_file to False to avoid saving the resource to disk
-    adapter.retrieve('isatools/sampledata/BII-I-1.json', write_to_file=False, owner='ISA-tools', repository='isa-api', validate_json=True)
+    json_obj = adapter.retrieve('isatools/sampledata/BII-I-1.json', write_to_file=False, owner='ISA-tools', repository='isa-api', validate_json=True)
 
     # retrieving a single configuration file returns an lxml ElementTree object:
     xml_obj = adapter.retrieve('isaconfig-2013222/protein_expression_ge.xml', repository='Configuration-Files')
